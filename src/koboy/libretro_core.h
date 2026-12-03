@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-or-later */
 
 #ifndef NICKELSPERIMENTS_LIBRETRO_CORE_H
 #define NICKELSPERIMENTS_LIBRETRO_CORE_H

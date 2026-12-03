@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-or-later */
 
 #ifndef NICKELSPERIMENTS_FRAME_SCALER_H
 #define NICKELSPERIMENTS_FRAME_SCALER_H

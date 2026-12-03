@@ -8,7 +8,7 @@ Ko Boy's original frontend, display, input, lifecycle, and supervisor code is:
 
 Copyright (C) 2026 NickelSperiments contributors
 
-Ko Boy is free software: you may redistribute it and/or modify it under the terms of the GNU General Public License, version 2 only.
+Ko Boy is free software: you may redistribute it and/or modify it under the terms of the GNU General Public License, version 2 or (at your option) any later version.
 
 Ko Boy is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for details.
 

@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0-or-later */
 
 #ifndef NICKELSPERIMENTS_EMULATOR_CORE_H
 #define NICKELSPERIMENTS_EMULATOR_CORE_H

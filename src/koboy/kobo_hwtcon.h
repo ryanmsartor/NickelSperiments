@@ -1,7 +1,7 @@
 /*
  * Minimal userspace ABI from MediaTek's linux/hwtcon_ioctl_cmd.h.
  * Source: Kobo mt8113 kernel hwtcon_ioctl_cmd.h.
- * SPDX-License-Identifier: GPL-2.0-only
+ * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
 #ifndef NICKELSPERIMENTS_KOBO_HWTCON_H
