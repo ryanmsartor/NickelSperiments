@@ -85,6 +85,7 @@ koboy-package: koboy koboy-supervisor armgba-core armnes-core superwhizkid-core
 		LICENSES/KOBOY/GPL-2.0.txt LICENSES/KOBOY/MPL-2.0.txt \
 		LICENSES/KOBOY/MIT.txt LICENSES/KOBOY/EXPAT.txt \
 		LICENSES/KOBOY/BSD-3-Clause.txt \
+		LICENSES/KOBOY/SameBoy.txt \
 		LICENSES/KOBOY/PUBLIC-DOMAIN-NOTICES.txt \
 		$(KOBOY_PACKAGE_ROOT)/mnt/onboard/.adds/koboy/LICENSES/
 	tar --owner=0 --group=0 --numeric-owner -C $(KOBOY_PACKAGE_ROOT) \

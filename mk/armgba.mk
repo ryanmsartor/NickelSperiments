@@ -35,12 +35,10 @@ ARMGBA_LIBRETRO_C_OBJECTS := \
 # so the eventual link will provide a no-effects compatibility implementation.
 ARMGBA_LIBRETRO_BLOCKED_SOURCE := libretro/lcd.c
 ARMGBA_LCD_COMPAT_OBJECT := $(ARMGBA_OBJ_DIR)/koboy/armgba_lcd_compat.o
-ARMGBA_GB_ADAPTER_OBJECT := $(ARMGBA_OBJ_DIR)/libretro/gb-gambatte.o
-ARMGBA_GAMBATTE_SOURCES := $(shell cd $(ARMGBA_ROOT) && \
-	find gambatte/libgambatte/src -name '*.cpp' \
-	! -name 'file_zip.cpp' ! -name 'cinterface.cpp' ! -path '*/unzip/*' | sort)
-ARMGBA_GAMBATTE_OBJECTS := \
-	$(patsubst %.cpp,$(ARMGBA_OBJ_DIR)/%.o,$(ARMGBA_GAMBATTE_SOURCES))
+ARMGBA_GB_ADAPTER_OBJECT := $(ARMGBA_OBJ_DIR)/libretro/gb-armgb.o
+ARMGBA_GB_SOURCES := $(shell cd $(ARMGBA_ROOT) && find src/gb -name '*.c' | sort)
+ARMGBA_GB_OBJECTS := \
+	$(patsubst %.c,$(ARMGBA_OBJ_DIR)/%.o,$(ARMGBA_GB_SOURCES))
 ARMGBA_ARCHIVE_SOURCES := $(shell cd $(ARMGBA_ROOT) && \
 	find libretro/deps/libretro-common libretro/deps/7zip -name '*.c' | sort)
 ARMGBA_ARCHIVE_OBJECTS := \
@@ -50,7 +48,7 @@ ARMGBA_PROBE_OUTPUT := build/armgba-probe
 ARMGBA_CORE_LIBRARY_OBJECTS := \
 	$(ARMGBA_CORE_OBJECTS) $(ARMGBA_LIBRETRO_C_OBJECTS) \
 	$(ARMGBA_LCD_COMPAT_OBJECT) $(ARMGBA_GB_ADAPTER_OBJECT) \
-	$(ARMGBA_GAMBATTE_OBJECTS) $(ARMGBA_ARCHIVE_OBJECTS)
+	$(ARMGBA_GB_OBJECTS) $(ARMGBA_ARCHIVE_OBJECTS)
 ARMGBA_DEPENDENCIES := $(ARMGBA_CORE_LIBRARY_OBJECTS:.o=.d) \
 	$(ARMGBA_PROBE_OBJECT:.o=.d)
 
@@ -69,11 +67,7 @@ ARMGBA_CFLAGS := -O3 -std=gnu11 -Wall -Wextra -fwrapv -fPIC \
 	-fvisibility=hidden \
 	$(KOBO_DEPFLAGS) \
 	$(KOBO_CPU_FLAGS)
-ARMGBA_GAMBATTE_CPPFLAGS := \
-	-I$(ARMGBA_ROOT)/gambatte/libgambatte/include \
-	-I$(ARMGBA_ROOT)/gambatte/libgambatte/src \
-	-I$(ARMGBA_ROOT)/gambatte/common \
-	-DHAVE_STDINT_H
+ARMGBA_GB_CPPFLAGS := -I$(ARMGBA_ROOT)/src/gb
 ARMGBA_ARCHIVE_CPPFLAGS := \
 	-I$(ARMGBA_ROOT)/libretro/deps \
 	-I$(ARMGBA_ROOT)/libretro/deps/libretro-common/include \
@@ -107,15 +101,14 @@ $(ARMGBA_LCD_COMPAT_OBJECT): src/koboy/armgba_lcd_compat.c
 	@mkdir -p $(@D)
 	$(KOBO_CC) $(ARMGBA_CORE_CPPFLAGS) $(ARMGBA_CFLAGS) -c -o $@ $<
 
-$(ARMGBA_GB_ADAPTER_OBJECT): $(ARMGBA_ROOT)/libretro/gb-gambatte.cpp
+$(ARMGBA_GB_ADAPTER_OBJECT): $(ARMGBA_ROOT)/libretro/gb-armgb.c
 	@mkdir -p $(@D)
-	$(KOBO_CXX) $(ARMGBA_CORE_CPPFLAGS) $(ARMGBA_GAMBATTE_CPPFLAGS) \
-		$(KOBO_CXXFLAGS) -fPIC -fvisibility=hidden -c -o $@ $<
+	$(KOBO_CC) $(ARMGBA_CORE_CPPFLAGS) $(ARMGBA_GB_CPPFLAGS) \
+		$(ARMGBA_CFLAGS) -c -o $@ $<
 
-$(ARMGBA_OBJ_DIR)/gambatte/%.o: $(ARMGBA_ROOT)/gambatte/%.cpp
+$(ARMGBA_OBJ_DIR)/src/gb/%.o: $(ARMGBA_ROOT)/src/gb/%.c
 	@mkdir -p $(@D)
-	$(KOBO_CXX) $(ARMGBA_GAMBATTE_CPPFLAGS) $(KOBO_CXXFLAGS) \
-		-fPIC -fvisibility=hidden -fno-exceptions -fno-rtti -c -o $@ $<
+	$(KOBO_CC) $(ARMGBA_GB_CPPFLAGS) $(ARMGBA_CFLAGS) -c -o $@ $<
 
 $(ARMGBA_OBJ_DIR)/libretro/deps/%.o: $(ARMGBA_ROOT)/libretro/deps/%.c
 	@mkdir -p $(@D)

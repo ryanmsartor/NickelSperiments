@@ -6,7 +6,7 @@ The discussion column distinguishes an explicit decision from a blanket decision
 
 ## armGBA
 
-Pinned commit: `d06b9989a0245f53f32e18e95a4ba59f07a38e9c`.
+Pinned commit: `acdc4036ba17275819d3b195618efe1c0417eb81`.
 
 | Core option(s) | Available values; core default | Ko Boy policy | Discussion status |
 | --- | --- | --- | --- |
@@ -22,6 +22,7 @@ Pinned commit: `d06b9989a0245f53f32e18e95a4ba59f07a38e9c`.
 | Import Cheats, Cheat Cartridge Reset, Open Menu, Hold Button (`armgba_cheat_import`, `armgba_cheat_restore`, `armgba_action_replay_press`, `armgba_action_replay_hold`) | Action choices returning to Off; **Off** | Hidden; core defaults. | Blanket decision |
 | Cheat button mode, switch, and mapping (`armgba_action_replay_press_mode`, `armgba_action_replay_switch`, `armgba_action_replay_button`) | Toggle/Hold; **Toggle**. On/Off; **On**. R3/L3/Off; **R3** | Hidden; core defaults. | Blanket decision |
 | Threaded Video, Threaded Audio, Video Threads (`armgba_threaded_video`, `armgba_threaded_audio`, `armgba_video_threads`) | Off/Auto/On/One Frame Late; **Off**. Off/On; **Off**. 1/2; **1** | Hidden; core defaults. | Blanket decision |
+| Batched Drawing (`armgba_batched_drawing`) | Off, On; **Off** | Hidden; core default. | **Not discussed** |
 | CPU Emulation (`armgba_cpu_core`) | Recompiler/Interpreter; **Recompiler** | Hidden; core default. | **Not discussed** |
 | GBA/GBC color correction, GB screen and contrast (`armgba_color_correction`, `armgba_gb_color_correction`, `armgba_gb_screen`, `armgba_gb_contrast`) | Corrections Off/On; **Off**. GB palette: grayscale/measured/Pocket/Light; **grayscale**. Contrast 0%–100%; **50%** | Hidden; Ko Boy's e-ink display pipeline owns presentation. | Blanket decision |
 | HD Affine Backgrounds (`armgba_hd_affine`) | Off/2×–8×; **Off** | Hidden; core default. | **Not discussed** |
@@ -52,7 +53,7 @@ Pinned commit: `d06b9989a0245f53f32e18e95a4ba59f07a38e9c`.
 
 ## armNES
 
-Pinned commit: `12655bb17b115ec66fd08e10e02c6fbb53c85370`.
+Pinned commit: `2bd7f2f2615979d559305d0bf0d481c933c1cbde`.
 
 | Core option(s) | Available values; core default | Ko Boy policy | Discussion status |
 | --- | --- | --- | --- |
@@ -86,15 +87,17 @@ Pinned commit: `12655bb17b115ec66fd08e10e02c6fbb53c85370`.
 
 ## superwhizkid
 
-Pinned commit: `9d0dee3f8364660212c23faa72308d2743fae542`.
+Pinned commit: `4b53359a1cc921e73ccb06223c8f449be0bebd80`.
 
 | Core option | Available values; core default | Ko Boy policy | Discussion status |
 | --- | --- | --- | --- |
-| Palette (`superwhizkid_palette`) | Original, Gamate LCD, Greyscale, RGB; **Original** | Fixed to Greyscale. | Explicit |
+| Palette (`superwhizkid_palette`) | Original, Auto, Gamate LCD, Greyscale, RGB, Custom; **Original** | Fixed to Greyscale. | Explicit |
+| Custom palette RGB565 channels (`superwhizkid_custom_shade0_red`, `superwhizkid_custom_shade0_green`, `superwhizkid_custom_shade0_blue`, `superwhizkid_custom_shade1_red`, `superwhizkid_custom_shade1_green`, `superwhizkid_custom_shade1_blue`, `superwhizkid_custom_shade2_red`, `superwhizkid_custom_shade2_green`, `superwhizkid_custom_shade2_blue`, `superwhizkid_custom_shade3_red`, `superwhizkid_custom_shade3_green`, `superwhizkid_custom_shade3_blue`, `superwhizkid_custom_ink_red`, `superwhizkid_custom_ink_green`, `superwhizkid_custom_ink_blue`) | Red/blue 0–31; green 0–63. Defaults: shades **(31,63,31)**, **(21,42,21)**, **(10,21,10)**, **(0,0,0)**; ink **(0,0,0)** | Hidden; Ko Boy fixes the palette to Greyscale. | Blanket decision |
 | Contrast (`superwhizkid_contrast`) | 1–16; **8** | Developer-only. | Explicit |
 | Audio Output (`superwhizkid_audio_output`) | Stereo, Mono, Built-in Speaker; **Stereo** | User-facing only when Bluetooth audio was connected at game launch. | Explicit |
 | Catch quick taps (`superwhizkid_tap_latch`) | Off, On; **Off** | User-facing. | Explicit |
 | LCD Ghosting (`superwhizkid_lcd_ghosting`) | Off, 1–5; **Off** | Fixed to Off. | Explicit |
-| Redraw Flicker Reduction (`superwhizkid_flicker_reduction`) | Off, 1–3 frames; **Off** | Developer-only; Ko Boy default is 1 frame. | Explicit |
+| Redraw Flicker Reduction (`superwhizkid_flicker_reduction`) | Off, Auto, 1–3 frames; **Off** | Developer-only; Ko Boy default is 1 frame. | Explicit |
+| Debug: Display Full Framebuffer (`superwhizkid_debug_full_framebuffer`) | Off, On; **Off** | Hidden; core default. | **Not discussed** |
 | BIOS Priority (`superwhizkid_bios`) | UMC, Bit, SWK; **UMC** | Fixed to UMC. Upstream falls back UMC and Bit to each other, then SWK; SWK falls back to UMC, then Bit. Ko Boy accepts an SWK-only setup through that fallback, so `gamate_bios_swk.bin` loads when UMC and Bit are absent. The SWK replacement is experimental. | Explicit; SWK fallback accepted |
 | Skip BIOS intro (`superwhizkid_skip_intro`) | Off, On; **Off** | Fixed to Off. | Explicit |

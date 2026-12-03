@@ -23,7 +23,7 @@ Ko Boy is linked with or built from the following third-party components. Copyri
 | Ko Boy original code | [GPLv2](GPL-2.0.txt) | `src/koboy`, `mk/koboy.mk`, and `mk/koboy-lifecycle.mk` |
 | armGBA combined distribution | [GPLv2](GPL-2.0.txt) | `deps/armgba` |
 | armGBA native core and libretro glue | [MPL 2.0](MPL-2.0.txt) | `deps/armgba/src` and `deps/armgba/libretro` |
-| Gambatte-derived GB/GBC implementation included by armGBA | [GPLv2](GPL-2.0.txt) | `deps/armgba/gambatte` |
+| armGB Game Boy / Game Boy Color implementation included by armGBA | [GPLv2](GPL-2.0.txt) and [SameBoy notice](SameBoy.txt) | `deps/armgba/src/gb` |
 | Mega Duck support included by armGBA | [Expat](EXPAT.txt) | `deps/armgba/libretro/megaduck` |
 | libretro API and libretro-common support code | [MIT](MIT.txt) | `deps/armgba/libretro/deps/libretro-common` |
 | LZMA SDK / 7-Zip decoder source | [Public-domain notices](PUBLIC-DOMAIN-NOTICES.txt) | `deps/armgba/libretro/deps/7zip` |
@@ -43,7 +43,7 @@ The files named above live beside this document in `LICENSES/KOBOY/` and are int
 
 - `deps/armgba/LICENSE`
 - `deps/armgba/LICENSES/MPL-2.0.txt`
-- `deps/armgba/gambatte/COPYING`
+- `deps/armgba/LICENSES/SameBoy.txt`
 - `deps/armgba/libretro/megaduck/LICENSE`
 - `deps/armnes/LICENSE`
 - `deps/armnes/LICENSES/MIT.txt`

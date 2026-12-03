@@ -179,7 +179,7 @@ armGBA, armNES, or superwhizkid
  MediaTek framebuffer and HWTCON interface
 ```
 
-The frontend uses a core-neutral interface for ROM loading, video, input, reset, states, battery-backed save RAM, disk control, and curated core options. armGBA is pinned as `deps/armgba` and supplies GB, GBC, GBA, and Mega Duck; armNES is pinned as `deps/armnes` and supplies NES and FDS; superwhizkid is pinned as `deps/superwhizkid` and supplies Gamate. All three cores are loaded as shared libretro libraries through the same frontend adapter. armGBA's GB/GBC implementation contains Gambatte-derived code, but Ko Boy has no separate Gambatte dependency or adapter.
+The frontend uses a core-neutral interface for ROM loading, video, input, reset, states, battery-backed save RAM, disk control, and curated core options. armGBA is pinned as `deps/armgba` and supplies GB, GBC, GBA, and Mega Duck; armNES is pinned as `deps/armnes` and supplies NES and FDS; superwhizkid is pinned as `deps/superwhizkid` and supplies Gamate. All three cores are loaded as shared libretro libraries through the same frontend adapter. armGBA's GB/GBC implementation uses its own armGB core.
 
 The libretro adapter supports legacy, v1, and v2 core-option registration while keeping exposure under Ko Boy's control. It owns stable copies of advertised values, applies hidden policy overrides, tracks each core's dynamic visibility signals, persists approved selections, and reports changes through libretro's variable-update protocol. armGBA's optional CPU LCD effects require a compiler intrinsic unavailable in NickelTC, so Ko Boy supplies a no-effects compatibility layer and performs display processing in its own frontend.
 
