@@ -102,7 +102,7 @@ koboy-package: koboy koboy-supervisor armgba-core armnes-core superwhizkid-core
 		$(KOBOY_PACKAGE_ROOT)/mnt/onboard/.adds/koboy/cores/superwhizkid_libretro.so
 	./scripts/verify-arm-elf shared \
 		$(KOBOY_PACKAGE_ROOT)/usr/local/Kobo/imageformats/libkoboylifecycle.so
-	test "$$(tar -tzf $(KOBOY_PACKAGE) | grep -c '^./mnt/onboard/.adds/koboy/LICENSES/[^/][^/]*$$')" -eq 7
+	test "$$(tar -tzf $(KOBOY_PACKAGE) | grep -c '^./mnt/onboard/.adds/koboy/LICENSES/[^/][^/]*$$')" -eq 8
 	cd build && sha256sum $$(basename $(KOBOY_PACKAGE)) > \
 		$$(basename $(KOBOY_PACKAGE_CHECKSUM))
 
