@@ -1,6 +1,6 @@
 # Ko Boy
 
-Ko Boy is an e-ink-focused Game Boy, Game Boy Color, Game Boy Advance, Mega Duck, Nintendo Entertainment System, Famicom Disk System, and Gamate player for Kobo e-readers, built around armGBA, armNES, and superwhizkid. It combines full-speed emulation with a display scheduler designed for e-ink, touchscreen and (WIP) Bluetooth controller input, optional Bluetooth audio, an on-device game browser, persistent saves and states, suspend handling, and supervised return to Nickel.
+Ko Boy is an e-ink-focused Game Boy, Game Boy Color, Game Boy Advance, Mega Duck, Nintendo Entertainment System, Famicom Disk System, and Gamate player for Kobo e-readers, built around arqGBA, arqNES, and superwhizkid. It combines full-speed emulation with a display scheduler designed for e-ink, touchscreen and (WIP) Bluetooth controller input, optional Bluetooth audio, an on-device game browser, persistent saves and states, suspend handling, and supervised return to Nickel.
 
 Ko Boy currently targets the MediaTek-based Kobo Clara BW. Other models may differ in framebuffer, touchscreen, lifecycle, and audio behavior and are not supported until tested explicitly. Turn-based games, puzzle games, and slower adventures are the best fit; action games remain constrained by e-ink latency and touchscreen controls even when emulation itself runs at full speed.
 
@@ -42,7 +42,7 @@ Uncompressed ROMs and ZIP archives are supported. A ZIP appears as one game and 
 | Gamate | `.gam`, `.bin` |
 | Supervision | `.sv`, `.ws` |
 
-Ko Boy distinguishes `.bin` images by inspecting their contents: Gamate cartridges carrying the Bit Corporation signature use superwhizkid, while other `.bin` images use armGBA's Mega Duck support. Supervision cartridges are recognized by the `.sv` and `.ws` extensions only, so Supervision dumps named `.bin` are not routed. Because `.ws` is also the WonderSwan extension, a `.ws` file is always sent to Supervision; WonderSwan is not supported.
+Ko Boy distinguishes `.bin` images by inspecting their contents: Gamate cartridges carrying the Bit Corporation signature use superwhizkid, while other `.bin` images use arqGBA's Mega Duck support. Supervision cartridges are recognized by the `.sv` and `.ws` extensions only, so Supervision dumps named `.bin` are not routed. Because `.ws` is also the WonderSwan extension, a `.ws` file is always sent to Supervision; WonderSwan is not supported.
 
 Saves and states mirror the ROM folder structure:
 
@@ -86,13 +86,13 @@ The complete option inventory and the decision status of every current core opti
 
 Game settings persist in `/mnt/onboard/KoBoy/core-options.conf`. They are currently system-wide rather than per game. The menu is assembled from the active core and loaded cartridge, so an option appears only when both Ko Boy has approved it and the core reports that it applies.
 
-The current armNES options are:
+The current arqNES options are:
 
 - **Sprite Limit:** available for NES and FDS games. The authentic default limits each scanline to eight sprites; the alternate removes visual flicker without changing what the game detects.
-- **Disk System Fast Loading:** shown only when armNES detects an FDS disk game. It may run disk reads and writes faster while suppressing drive audio.
+- **Disk System Fast Loading:** shown only when arqNES detects an FDS disk game. It may run disk reads and writes faster while suppressing drive audio.
 - **PPU Accuracy:** shown only when `/mnt/onboard/KoBoy/developer` exists. Fast is the default; Balanced and Exact are intended for compatibility investigation. A changed PPU mode takes effect when the game is next loaded.
 
-For armGBA, **Solar Level** is shown only when the core detects a cartridge with light-sensor hardware. Tilt input is fixed to the touchscreen D-pad but is consulted only by games with applicable tilt hardware, so it does not replace ordinary D-pad controls in other games.
+For arqGBA, **Solar Level** is shown only when the core detects a cartridge with light-sensor hardware. Tilt input is fixed to the touchscreen D-pad but is consulted only by games with applicable tilt hardware, so it does not replace ordinary D-pad controls in other games.
 
 For superwhizkid, **Audio Output** is shown only when Bluetooth audio was connected as the Gamate game started. **Flicker Reduction** is shown only when `/mnt/onboard/KoBoy/developer` exists and defaults to one frame. **Catch Quick Taps** is available to all users and defaults to off. Ko Boy fixes the core palette to greyscale, disables the core's simulated LCD ghosting, prefers the UMC BIOS, and leaves BIOS intro skipping disabled.
 
@@ -110,11 +110,11 @@ Pair and connect Bluetooth headphones through Nickel before launching a game. Ko
 
 The menu volume ranges from 0 to 20, defaults to 10, and persists in `/mnt/onboard/KoBoy/audio.conf`. Volume 0 releases the audio pipeline entirely. Audio currently targets the Clara BW's stock MediaTek GStreamer sink; behavior on other Kobo platforms is unverified.
 
-Internally, armGBA's 32,768 Hz stereo output passes through a bounded, non-blocking queue to one persistent 48 kHz GStreamer pipeline. Emulation never waits for Bluetooth audio; new audio frames are dropped if the consumer falls behind. Queued audio is discarded when a menu opens or the device sleeps.
+Internally, arqGBA's 32,768 Hz stereo output passes through a bounded, non-blocking queue to one persistent 48 kHz GStreamer pipeline. Emulation never waits for Bluetooth audio; new audio frames are dropped if the consumer falls behind. Queued audio is discarded when a menu opens or the device sleeps.
 
 ## BIOS selection
 
-Ko Boy automatically uses recognized BIOS files placed directly in `/mnt/onboard/KoBoy/BIOS/`. armGBA falls back to its built-in open-source boot ROM when its corresponding file is absent. FDS and Gamate require user-supplied firmware; selecting a game without it presents an explanatory Back screen. BIOS selection is deterministic and has no user setting.
+Ko Boy automatically uses recognized BIOS files placed directly in `/mnt/onboard/KoBoy/BIOS/`. arqGBA falls back to its built-in open-source boot ROM when its corresponding file is absent. FDS and Gamate require user-supplied firmware; selecting a game without it presents an explanatory Back screen. BIOS selection is deterministic and has no user setting.
 
 Recognized filenames are:
 
@@ -166,7 +166,7 @@ The supervisor holds a complete framebuffer backup and restores Nickel after nor
 ROM + SRAM + save states
           |
           v
-armGBA, armNES, or superwhizkid
+arqGBA, arqNES, or superwhizkid
     shared libretro core
           |
           v
@@ -179,9 +179,9 @@ armGBA, armNES, or superwhizkid
  MediaTek framebuffer and HWTCON interface
 ```
 
-The frontend uses a core-neutral interface for ROM loading, video, input, reset, states, battery-backed save RAM, disk control, and curated core options. armGBA is pinned as `deps/armgba` and supplies GB, GBC, GBA, and Mega Duck; armNES is pinned as `deps/armnes` and supplies NES and FDS; superwhizkid is pinned as `deps/superwhizkid` and supplies Gamate. All three cores are loaded as shared libretro libraries through the same frontend adapter. armGBA's GB/GBC implementation uses its own armGB core.
+The frontend uses a core-neutral interface for ROM loading, video, input, reset, states, battery-backed save RAM, disk control, and curated core options. arqGBA is pinned as `deps/armgba` and supplies GB, GBC, GBA, and Mega Duck; arqNES is pinned as `deps/armnes` and supplies NES and FDS; superwhizkid is pinned as `deps/superwhizkid` and supplies Gamate. All three cores are loaded as shared libretro libraries through the same frontend adapter. arqGBA's GB/GBC implementation uses its arqGB core.
 
-The libretro adapter supports legacy, v1, and v2 core-option registration while keeping exposure under Ko Boy's control. It owns stable copies of advertised values, applies hidden policy overrides, tracks each core's dynamic visibility signals, persists approved selections, and reports changes through libretro's variable-update protocol. armGBA's optional CPU LCD effects require a compiler intrinsic unavailable in NickelTC, so Ko Boy supplies a no-effects compatibility layer and performs display processing in its own frontend.
+The libretro adapter supports legacy, v1, and v2 core-option registration while keeping exposure under Ko Boy's control. It owns stable copies of advertised values, applies hidden policy overrides, tracks each core's dynamic visibility signals, persists approved selections, and reports changes through libretro's variable-update protocol. arqGBA's optional CPU LCD effects require a compiler intrinsic unavailable in NickelTC, so Ko Boy supplies a no-effects compatibility layer and performs display processing in its own frontend.
 
 The player and supervisor are separate processes. Nickel remains running while Ko Boy exclusively grabs the touchscreen, avoiding the watchdog resets observed when Nickel was stopped for extended periods. The NickelHook-based plugin provides the More-screen launcher and lifecycle signals.
 
@@ -231,14 +231,14 @@ Stopping Nickel for approximately one watchdog interval can reboot the reader, s
 - Confirm that diagnostics remain opt-in and decide whether to bound their separate breadcrumb log.
 - Publish installation instructions, supported-device scope, source availability, and known limitations with the release.
 
-Ko Boy and its combined armGBA, armNES, and superwhizkid core distributions are distributed under GPL version 2. Individual bundled components retain the compatible MPL, MIT, BSD 3-Clause, Expat, and public-domain terms identified in `LICENSES/KOBOY/KOBOY-LICENSES.md`. The release bundle must include that manifest and every license file it links. Corresponding source, build scripts, and exact pinned submodule revisions must remain available from the matching release tag for each released binary. A formal legal review may still be appropriate before broad distribution.
+Ko Boy and its combined arqGBA, arqNES, and superwhizkid core distributions are distributed under GPL version 2. Individual bundled components retain the compatible MPL, MIT, BSD 3-Clause, Expat, and public-domain terms identified in `LICENSES/KOBOY/KOBOY-LICENSES.md`. The release bundle must include that manifest and every license file it links. Corresponding source, build scripts, and exact pinned submodule revisions must remain available from the matching release tag for each released binary. A formal legal review may still be appropriate before broad distribution.
 
 ## Deferred enhancements
 
 - Nested game-library folders.
 - Maximum emulation speed as an alternative to fast forward.
 - Cartridge-clock controls for RTC games; keep the core defaults hidden until their frontend behavior and presentation have been designed.
-- armGBA audio-character controls such as speaker/headphone response and low-pass filtering; keep the current core defaults for now.
+- arqGBA audio-character controls such as speaker/headphone response and low-pass filtering; keep the current core defaults for now.
 - Per-game display profiles.
 - Additional cartridge-sensor mappings beyond the automatic solar-level and D-pad tilt support.
 - Broader physical-controller compatibility and user-configurable mappings.

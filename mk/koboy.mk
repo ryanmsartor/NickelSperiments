@@ -7,7 +7,8 @@ KOBOY_PACKAGE_ROOT := build/koboy-package-root
 KOBOY_PACKAGE := build/Ko-Boy-KoboRoot.tgz
 KOBOY_PACKAGE_CHECKSUM := $(KOBOY_PACKAGE).sha256
 KOBOY_LIBRETRO_PROBE_OUTPUT := build/libretro-probe
-KOBOY_LIBRETRO_CPPFLAGS := -I$(ARMGBA_ROOT)/libretro -Isrc/koboy
+KOBOY_LIBRETRO_CPPFLAGS := -I$(ARMGBA_ROOT)/arqulators/libretro \
+	-I$(ARMGBA_ROOT)/arqulators/deps/libretro-common/include -Isrc/koboy
 
 KOBOY_COMMON_OBJECTS := \
 	$(KOBOY_OBJ_DIR)/frame_scaler.o \

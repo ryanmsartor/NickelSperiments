@@ -18,36 +18,36 @@ CoreOptions::CoreOptions(const std::string &core_id)
     load_config();
     if (core_id == "armgba") {
         /* Ko Boy owns BIOS selection; these are intentionally not UI options. */
-        policy_["armgba_skip_bios"] = "disabled";
-        policy_["armgba_bios"] = "nintendo";
-        policy_["armgba_gb_boot_rom"] = "enabled";
-        policy_["armgba_gb_tilt"] = "d-pad";
-        curated_.push_back(Curated("armgba_solar_sensor", "SOLAR LEVEL",
+        policy_["arq_gba_skip_bios"] = "disabled";
+        policy_["arq_gba_bios"] = "nintendo";
+        policy_["arq_gba_gb_boot_rom"] = "enabled";
+        policy_["arq_gba_gb_tilt"] = "d-pad";
+        curated_.push_back(Curated("arq_gba_solar_sensor", "SOLAR LEVEL",
                                    false));
-        curated_.push_back(Curated("armgba_layer_selection",
+        curated_.push_back(Curated("arq_gba_layer_selection",
                                    "LAYER SELECTION", true));
-        curated_.push_back(Curated("armgba_layer_bg0", "BACKGROUND 0", true));
-        curated_.push_back(Curated("armgba_layer_bg1", "BACKGROUND 1", true));
-        curated_.push_back(Curated("armgba_layer_bg2", "BACKGROUND 2", true));
-        curated_.push_back(Curated("armgba_layer_bg3", "BACKGROUND 3", true));
-        curated_.push_back(Curated("armgba_layer_gb_background",
+        curated_.push_back(Curated("arq_gba_layer_bg0", "BACKGROUND 0", true));
+        curated_.push_back(Curated("arq_gba_layer_bg1", "BACKGROUND 1", true));
+        curated_.push_back(Curated("arq_gba_layer_bg2", "BACKGROUND 2", true));
+        curated_.push_back(Curated("arq_gba_layer_bg3", "BACKGROUND 3", true));
+        curated_.push_back(Curated("arq_gba_layer_gb_background",
                                    "GB BACKGROUND", true));
-        curated_.push_back(Curated("armgba_layer_gb_window", "GB WINDOW",
+        curated_.push_back(Curated("arq_gba_layer_gb_window", "GB WINDOW",
                                    true));
-        curated_.push_back(Curated("armgba_layer_sprites", "SPRITES", true));
+        curated_.push_back(Curated("arq_gba_layer_sprites", "SPRITES", true));
     } else if (core_id == "armnes") {
-        curated_.push_back(Curated("armnes_ppu", "PPU ACCURACY", true));
-        curated_.push_back(Curated("armnes_fds_fast", "FAST DISK LOADING",
+        curated_.push_back(Curated("arq_nes_ppu", "PPU ACCURACY", true));
+        curated_.push_back(Curated("arq_nes_fds_fast", "FAST DISK LOADING",
                                    false));
-        curated_.push_back(Curated("armnes_sprite_limit", "SPRITE LIMIT",
+        curated_.push_back(Curated("arq_nes_sprite_limit", "SPRITE LIMIT",
                                    false));
-        curated_.push_back(Curated("armnes_layer_selection",
+        curated_.push_back(Curated("arq_nes_layer_selection",
                                    "LAYER SELECTION", true));
-        curated_.push_back(Curated("armnes_layer_background",
+        curated_.push_back(Curated("arq_nes_layer_background",
                                    "BACKGROUND", true));
-        curated_.push_back(Curated("armnes_layer_sprites_front",
+        curated_.push_back(Curated("arq_nes_layer_sprites_front",
                                    "SPRITES FRONT", true));
-        curated_.push_back(Curated("armnes_layer_sprites_behind",
+        curated_.push_back(Curated("arq_nes_layer_sprites_behind",
                                    "SPRITES BEHIND", true));
     } else if (core_id == "superwhizkid") {
         policy_["superwhizkid_palette"] = "greyscale";
@@ -244,8 +244,14 @@ void CoreOptions::load_config() {
     std::string line;
     while (std::getline(input, line)) {
         const std::string::size_type equals = line.find('=');
-        if (equals != std::string::npos && equals != 0U)
-            configured_[line.substr(0U, equals)] = line.substr(equals + 1U);
+        if (equals != std::string::npos && equals != 0U) {
+            std::string key = line.substr(0U, equals);
+            if (key.compare(0U, 7U, "armgba_") == 0)
+                key.replace(0U, 7U, "arq_gba_");
+            else if (key.compare(0U, 7U, "armnes_") == 0)
+                key.replace(0U, 7U, "arq_nes_");
+            configured_[key] = line.substr(equals + 1U);
+        }
     }
 }
 

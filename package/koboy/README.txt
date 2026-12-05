@@ -21,7 +21,7 @@ Ko Boy appears in Nickel's More screen after installation and reboot.
 The on-device browser supports uncompressed ROMs and ZIP archives. Saves,
 automatic resume states, and manual states are stored under
 /mnt/onboard/KoBoy. Optional recognized BIOS files can be placed directly in
-/mnt/onboard/KoBoy/BIOS; otherwise Ko Boy uses armGBA's built-in open-source
+/mnt/onboard/KoBoy/BIOS; otherwise Ko Boy uses arqGBA's built-in open-source
 boot ROMs. Gamate requires gamate_bios_umc.bin or gamate_bios_bit.bin in that
 directory. Gamate cartridge dumps may use .gam or .bin; Ko Boy distinguishes
 Gamate and Mega Duck .bin images from their contents. Pair Bluetooth headphones
